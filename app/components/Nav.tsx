@@ -1,8 +1,10 @@
+import Link from "next/link";
+
 export default function Nav() {
   return (
     <header className="absolute top-0 left-0 right-0 z-30">
       <nav className="flex items-center justify-between px-6 md:px-10 py-6 md:py-8">
-        <div className="flex items-center gap-8 md:gap-10 flex-1">
+        <div className="flex items-center gap-8 md:gap-10 flex-1 text-gray-50">
           <a
             href="#"
             aria-label="Home"
@@ -10,12 +12,12 @@ export default function Nav() {
           >
             <span className="w-2 h-2 rounded-full bg-bone/70" />
           </a>
-          <a
-            href="#work"
+          <Link
+            href="/work"
             className="hidden sm:inline text-xs tracking-[0.2em] uppercase text-bone/80 hover:text-bone transition-colors"
           >
             Editorial
-          </a>
+          </Link>
           <a
             href="#about"
             className="hidden sm:inline text-xs tracking-[0.2em] uppercase text-bone/80 hover:text-bone transition-colors"
@@ -26,7 +28,7 @@ export default function Nav() {
 
         <a
           href="#"
-          className="font-display text-base md:text-xl tracking-[0.3em] uppercase text-bone flex-1 text-center"
+          className="font-display text-base md:text-xl tracking-[0.3em]  text-bone flex-1 text-center text-gray-50"
         >
           Akintunde Akinleye
         </a>

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import UnderlineTitle from "./UnderlineTitle";
 
 type Align = "left" | "right";
@@ -6,15 +7,15 @@ export default function StorySection({
   title,
   location,
   year,
-  background,
-  texture,
+  image,
+  imageAlt,
   align = "left",
 }: {
   title: string;
   location: string;
   year: string;
-  background: string;
-  texture: string;
+  image: string;
+  imageAlt?: string;
   align?: Align;
 }) {
   const alignClasses =
@@ -24,8 +25,19 @@ export default function StorySection({
 
   return (
     <section className="relative h-[70vh] min-h-[420px] w-full overflow-hidden">
-      <div className="absolute inset-0" style={{ background }} />
-      <div className="absolute inset-0 opacity-60" style={{ backgroundImage: texture }} />
+      {/* Photo background */}
+      <Image
+        src={image}
+        alt={imageAlt ?? title}
+        fill
+        priority={false}
+        sizes="100vw"
+        className="object-cover"
+      />
+
+      {/* Darken the photo a touch so text stays legible everywhere */}
+      <div className="absolute inset-0 bg-black/35" />
+
       <div className="grain" />
       <div className="absolute inset-0 bg-gradient-to-t from-void/70 via-void/10 to-transparent" />
 
