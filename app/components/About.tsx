@@ -1,6 +1,6 @@
 export default function About() {
   return (
-    <footer id="about" className="relative bg-void px-6 md:px-14 py-20 md:py-28">
+    <footer id="about" className="relative bg-void px-6 md:px-14 py-20 md:py-28 text-gray-50">
       <div className="max-w-3xl">
         <span className="text-xs tracking-[0.25em] uppercase text-bone/60">
           About

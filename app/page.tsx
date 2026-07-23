@@ -5,13 +5,13 @@ import About from "./components/About";
 
 export default function Home() {
   return (
-    <main className="relative w-full">
+    <main className="relative w-full flex flex-col gap-2 bg-black">
       <Nav />
       {/* <Hero /> */}
 
       <StorySection
-        title="Stolen Ground"
-        location="Pará, Brazil"
+        title="Man in abuja"
+        location="Oyo state"
         year="2023"
         align="right"
         image="https://images.unsplash.com/photo-1602491453631-e2a5ad90a131?auto=format&fit=crop&w=1800&q=80"
@@ -19,8 +19,8 @@ export default function Home() {
       />
 
       <StorySection
-        title="The Last River Keepers"
-        location="Putumayo, Colombia"
+        title="Festival"
+        location="Ondo"
         year="2022"
         align="left"
         image="https://images.unsplash.com/photo-1516214104703-d870798883c5?auto=format&fit=crop&w=1800&q=80"
@@ -28,8 +28,8 @@ export default function Home() {
       />
 
       <StorySection
-        title="Ashes and Seed"
-        location="Beni, Bolivia"
+        title="festival"
+        location="Osun state"
         year="2024"
         align="right"
         image="https://images.unsplash.com/photo-1602491453631-e2a5ad90a131?auto=format&fit=crop&w=1800&q=80"
