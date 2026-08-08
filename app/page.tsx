@@ -6,7 +6,7 @@ import About from "./components/About";
 export default function Home() {
   return (
     <main className="relative w-full flex flex-col gap-2 bg-black">
-      <Nav />
+      {/* <Nav /> */}
       {/* <Hero /> */}
 
       <StorySection

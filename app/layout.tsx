@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Fraunces, Inter } from "next/font/google";
 import "./globals.css";
+import Nav from "./components/Nav";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -30,7 +31,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${fraunces.variable} ${inter.variable}`}>
-      <body className="font-body antialiased">{children}</body>
+    
+      <body className="font-body antialiased">{children}  <Nav/>
+      </body>
     </html>
   );
 }
