@@ -1,0 +1,1 @@
+import{a as e}from"./dist-CrbUded2.js";import{gt as t}from"./datastores-6c52443f-B_gg8We4.js";function n(){let{renderingContext:n,getRenderingContext:r}=t();return e(n,r)}export{n as t};

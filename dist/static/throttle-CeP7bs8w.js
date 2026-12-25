@@ -1,0 +1,1 @@
+import{nn as e}from"./datastores-6c52443f-B_gg8We4.js";import{kt as t}from"./paths-B8d7iuKN.js";var n=`Expected a function`;function r(r,i,a){var o=!0,s=!0;if(typeof r!=`function`)throw TypeError(n);return t(a)&&(o=`leading`in a?!!a.leading:o,s=`trailing`in a?!!a.trailing:s),e(r,i,{leading:o,maxWait:i,trailing:s})}export{r as t};

@@ -1,0 +1,1 @@
+import{ot as e}from"./clientStore-51817efe-C9_FsrW1.js";import{p as t}from"./shareReplay-hmdM26G6.js";import{l as n}from"./from-DFMNHBxy.js";function r(){var r=[...arguments],i=t(r);return n(function(t,n){(i?e(r,t,i):e(r,t)).subscribe(n)})}export{r as t};

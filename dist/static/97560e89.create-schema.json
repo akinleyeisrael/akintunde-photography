@@ -1,0 +1,226 @@
+[
+  {
+    "liveEdit": true,
+    "fields": [
+      {
+        "name": "name",
+        "type": "string"
+      },
+      {
+        "options": {
+          "list": [
+            {
+              "title": "Active",
+              "value": "active"
+            },
+            {
+              "title": "Archiving",
+              "value": "archiving"
+            },
+            {
+              "title": "Unarchiving",
+              "value": "unarchiving"
+            },
+            {
+              "title": "Archived",
+              "value": "archived"
+            },
+            {
+              "title": "Published",
+              "value": "published"
+            },
+            {
+              "title": "Publishing",
+              "value": "publishing"
+            },
+            {
+              "title": "Scheduled",
+              "value": "scheduled"
+            },
+            {
+              "title": "Scheduling",
+              "value": "scheduling"
+            }
+          ]
+        },
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "valid",
+                "constraint": [
+                  "active",
+                  "archiving",
+                  "unarchiving",
+                  "archived",
+                  "published",
+                  "publishing",
+                  "scheduled",
+                  "scheduling"
+                ]
+              }
+            ]
+          }
+        ],
+        "name": "state",
+        "type": "string"
+      },
+      {
+        "description": "Set when an action on the release failed, such as publishing or scheduling.",
+        "fields": [
+          {
+            "name": "message",
+            "type": "string"
+          }
+        ],
+        "hidden": true,
+        "name": "error",
+        "type": "object"
+      },
+      {
+        "name": "publishAt",
+        "type": "datetime",
+        "title": "Publish at"
+      },
+      {
+        "name": "publishedAt",
+        "type": "datetime",
+        "title": "Published at"
+      },
+      {
+        "name": "metadata",
+        "type": "sanity.releaseMetadata"
+      },
+      {
+        "description": "Documents that were in the release when it was published or archived.",
+        "of": [
+          {
+            "fields": [
+              {
+                "name": "id",
+                "type": "string",
+                "title": "Document ID"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "hidden": true,
+        "name": "finalDocumentStates",
+        "type": "array",
+        "title": "Final document states"
+      },
+      {
+        "description": "The user who took an action on the release that runs in the background, such as scheduling, unscheduling or publishing.",
+        "hidden": true,
+        "name": "userId",
+        "type": "string",
+        "title": "User ID"
+      }
+    ],
+    "readOnly": true,
+    "preview": {
+      "select": {
+        "title": "metadata.title",
+        "subtitle": "state"
+      }
+    },
+    "name": "system.release",
+    "type": "document",
+    "title": "Release"
+  },
+  {
+    "fields": [
+      {
+        "name": "title",
+        "type": "string"
+      },
+      {
+        "name": "description",
+        "type": "text"
+      },
+      {
+        "initialValue": "undecided",
+        "options": {
+          "list": [
+            {
+              "title": "ASAP",
+              "value": "asap"
+            },
+            {
+              "title": "At time",
+              "value": "scheduled"
+            },
+            {
+              "title": "Undecided",
+              "value": "undecided"
+            }
+          ]
+        },
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "valid",
+                "constraint": [
+                  "asap",
+                  "scheduled",
+                  "undecided"
+                ]
+              },
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "releaseType",
+        "type": "string",
+        "title": "Release type"
+      },
+      {
+        "hidden": "conditional",
+        "name": "intendedPublishAt",
+        "type": "datetime",
+        "title": "Intended publish date"
+      },
+      {
+        "options": {
+          "list": [
+            {
+              "title": "Many documents",
+              "value": "many"
+            },
+            {
+              "title": "One document",
+              "value": "one"
+            }
+          ]
+        },
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "valid",
+                "constraint": [
+                  "many",
+                  "one"
+                ]
+              }
+            ]
+          }
+        ],
+        "hidden": true,
+        "name": "cardinality",
+        "type": "string"
+      }
+    ],
+    "name": "sanity.releaseMetadata",
+    "type": "object",
+    "title": "Release metadata"
+  }
+]

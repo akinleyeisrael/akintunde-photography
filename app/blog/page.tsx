@@ -1,150 +1,61 @@
 import Image from "next/image";
 import Link from "next/link";
+import { defineQuery } from "next-sanity";
+import { buttonVariants } from "@/components/ui/button";
+import { client, urlFor } from "@/sanity/lib/home";
 
-interface Author {
-  name: string;
-  role: string;
-  imageUrl: string;
-  href: string;
-}
+const QUERY =
+  defineQuery(`*[_type == "blogPost" && defined(slug.current) && defined(coverImage.asset)]
+  | order(publishedAt desc){
+    _id, title, coverImage, "slug": slug.current, "excerpt": pt::text(body)
+  }`);
 
-interface Category {
-  name: string;
-  href: string;
-}
-
-interface Post {
-  id: number;
+type Post = {
+  _id: string;
   title: string;
-  href: string;
-  description: string;
-  date: string;
-  datetime: string;
-  category: Category;
-  author: Author;
-}
-
-const posts: Post[] = [
-  {
-    id: 1,
-    title: "Boost your conversion rate",
-    href: "#",
-    description:
-      "Illo sint voluptas. Error voluptates culpa eligendi. Hic vel totam vitae illo. Non aliquid explicabo necessitatibus unde. Sed exercitationem placeat consectetur nulla deserunt vel. Iusto corrupti dicta.",
-    date: "Mar 16, 2020",
-    datetime: "2020-03-16",
-    category: { name: "Marketing", href: "#" },
-    author: {
-      name: "Michael Foster",
-      role: "Co-Founder / CTO",
-      href: "#",
-      imageUrl:
-        "https://images.unsplash.com/photo-1519244703995-f4e0f30006d5?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80",
-    },
-  },
-  {
-    id: 2,
-    title: "How to use search engine optimization to drive sales",
-    href: "#",
-    description:
-      "Optio cum necessitatibus dolor voluptatum provident commodi et. Qui aperiam fugiat nemo cumque.",
-    date: "Mar 10, 2020",
-    datetime: "2020-03-10",
-    category: { name: "Sales", href: "#" },
-    author: {
-      name: "Lindsay Walton",
-      role: "Front-end Developer",
-      href: "#",
-      imageUrl:
-        "https://images.unsplash.com/photo-1517841905240-472988babdf9?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80",
-    },
-  },
-  {
-    id: 3,
-    title: "Improve your customer experience",
-    href: "#",
-    description:
-      "Cupiditate maiores ullam eveniet adipisci in doloribus nulla minus. Voluptas iusto libero adipisci rem et corporis. Nostrud sint anim sunt aliqua. Nulla eu labore irure incididunt velit cillum quis magna dolore.",
-    date: "Feb 12, 2020",
-    datetime: "2020-02-12",
-    category: { name: "Business", href: "#" },
-    author: {
-      name: "Tom Cook",
-      role: "Director of Product",
-      href: "#",
-      imageUrl:
-        "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80",
-    },
-  },
-];
-
-export const metadata = {
-  title: "Blog",
-  description: "Learn how to grow your business with our expert advice.",
+  slug: string;
+  coverImage: { asset: { _ref: string } };
+  excerpt?: string;
 };
 
-export default function BlogPage() {
+export const revalidate = 60;
+
+export default async function BlogPage() {
+  const posts = await client.fetch<Post[]>(QUERY);
+
   return (
-    <div className="bg-white py-24 sm:py-32">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl lg:mx-0">
-          <h2 className="text-4xl font-semibold tracking-tight text-pretty text-gray-900 sm:text-5xl">
-            From the blog
-          </h2>
-          <p className="mt-2 text-lg/8 text-gray-600">
-            Learn how to grow your business with our expert advice.
-          </p>
-        </div>
-        <div className="mx-auto mt-10 grid max-w-2xl grid-cols-1 gap-x-8 gap-y-16 border-t border-gray-200 pt-10 sm:mt-16 sm:pt-16 lg:mx-0 lg:max-w-none lg:grid-cols-3">
-          {posts.map((post) => (
-            <article
-              key={post.id}
-              className="flex max-w-xl flex-col items-start justify-between"
+    <main className="min-h-screen bg-[#fffffb] px-8 py-20 text-neutral-950">
+      <h1 className="mb-10 text-6xl">Blog</h1>
+
+      <div className="grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
+        {posts.map((post) => (
+          <article key={post._id}>
+            <Image
+              src={urlFor(post.coverImage)
+                .width(1200)
+                .height(792)
+                .auto("format")
+                .url()}
+              alt={post.title}
+              width={1200}
+              height={792}
+              sizes="(max-width: 768px) 100vw, 33vw"
+              className="h-auto w-full"
+            />
+            <h2 className="mt-6 text-xl">{post.title}</h2>
+            <p className="mt-2 line-clamp-3 text-neutral-600">{post.excerpt}</p>
+            <Link
+              href={`/blog/${post.slug}`}
+              className={buttonVariants({
+                variant: "outline",
+                className: "mt-4 rounded-none border-neutral-900 uppercase",
+              })}
             >
-              <div className="flex items-center gap-x-4 text-xs">
-                <time dateTime={post.datetime} className="text-gray-500">
-                  {post.date}
-                </time>
-                <Link
-                  href={post.category.href}
-                  className="relative z-10 rounded-full bg-gray-50 px-3 py-1.5 font-medium text-gray-600 hover:bg-gray-100"
-                >
-                  {post.category.name}
-                </Link>
-              </div>
-              <div className="group relative grow">
-                <h3 className="mt-3 text-lg/6 font-semibold text-gray-900 group-hover:text-gray-600">
-                  <Link href={post.href}>
-                    <span className="absolute inset-0" />
-                    {post.title}
-                  </Link>
-                </h3>
-                <p className="mt-5 line-clamp-3 text-sm/6 text-gray-600">
-                  {post.description}
-                </p>
-              </div>
-              <div className="relative mt-8 flex items-center gap-x-4 justify-self-end">
-                <Image
-                  src={post.author.imageUrl}
-                  alt=""
-                  width={40}
-                  height={40}
-                  className="size-10 rounded-full bg-gray-50"
-                />
-                <div className="text-sm/6">
-                  <p className="font-semibold text-gray-900">
-                    <Link href={post.author.href}>
-                      <span className="absolute inset-0" />
-                      {post.author.name}
-                    </Link>
-                  </p>
-                  <p className="text-gray-600">{post.author.role}</p>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
+              Read more →
+            </Link>
+          </article>
+        ))}
       </div>
-    </div>
+    </main>
   );
 }

@@ -1,0 +1,1 @@
+import{K as e}from"./useStudioWorkspacesByProjectIdDataset-9bc43b7c-DO-J9yvb.js";var t;function n(){return t??=e()}export{n as t};

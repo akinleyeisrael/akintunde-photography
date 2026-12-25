@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { Fraunces, Inter } from "next/font/google";
 import "./globals.css";
-import Nav from "./components/Nav";
+import NavBar from "@/components/NavBar";
+import { cn } from "@/lib/utils";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
   variable: "--font-fraunces",
-  weight: ["300", "400", "500"],
   style: ["normal", "italic"],
   display: "swap",
 });
@@ -14,14 +14,16 @@ const fraunces = Fraunces({
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
-  weight: ["400", "500"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Elena Vasquez — Documentary Photographer",
+  title: {
+    default: "Akintunde — Photojournalist",
+    template: "%s | Akintunde",
+  },
   description:
-    "Human stories from the edges of the forest — documentary photography by Elena Vasquez.",
+    "Photojournalism by Akintunde: stories, assignments and documentary work.",
 };
 
 export default function RootLayout({
@@ -30,9 +32,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${inter.variable}`}>
-    
-      <body className="font-body antialiased">{children}  <Nav/>
+    <html lang="en" className={cn(fraunces.variable, inter.variable)}>
+      <body className="flex min-h-screen flex-col font-sans antialiased">
+        <NavBar />
+        <main className="flex-1">{children}</main>
+        <footer className="border-t px-6 py-8 text-sm">
+          <div className="mx-auto flex max-w-6xl flex-col gap-2 sm:flex-row sm:justify-between">
+            <p>© {new Date().getFullYear()} Akintunde</p>
+            <p className="font-[family-name:var(--font-fraunces)] italic">
+              Photojournalist
+            </p>
+          </div>
+        </footer>
       </body>
     </html>
   );

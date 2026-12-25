@@ -1,0 +1,1 @@
+import{N as e}from"./format-C7ill2P0.js";function t(){return!!e().scheduledDrafts?.enabled}export{t};

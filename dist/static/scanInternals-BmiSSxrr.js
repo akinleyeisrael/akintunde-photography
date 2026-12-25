@@ -1,0 +1,1 @@
+import{s}from"./from-DFMNHBxy.js";function t(t,n,r,i,a){return function(o,e){var c=r,l=n,u=0;o.subscribe(s(e,function(s){var n=u++;l=c?t(l,s,n):(c=!0,s),i&&e.next(l)},a&&(function(){c&&e.next(l),e.complete()})))}}export{t};
