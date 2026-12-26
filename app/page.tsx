@@ -1,56 +1,73 @@
 import Image from "next/image";
-import { Urbanist } from "next/font/google";
-import { AspectRatio } from "@/components/ui/aspect-ratio";
-import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { client, urlFor, HOME_QUERY, type Home } from "@/sanity/lib/home";
+import Link from "next/link";
+import { defineQuery } from "next-sanity";
+import { client, urlFor } from "@/sanity/lib/home";
+import StoryHero, { type Slide } from "./StoryHero";
 
-const urbanist = Urbanist({ subsets: ["latin", "latin-ext"] });
+const QUERY = defineQuery(`*[_id == "homePage"][0]{ intro, stories }`);
 
-export const revalidate = 60;
+type Story = {
+  _key: string;
+  title?: string;
+  link?: string;
+  slug?: { current: string };
+  summary?: string;
+  location?: string;
+  year?: number;
+  publication?: string;
+  photos?: { asset?: { _ref: string }; alt?: string; hotspot?: { x: number; y: number } }[];
+};
+
+type Home = { intro?: string; stories?: Story[] } | null;
 
 export default async function HomePage() {
-  const data = await client.fetch<Home>(HOME_QUERY);
+  const home = await client.fetch<Home>(QUERY, {}, { next: { revalidate: 60 } });
+  const stories = home?.stories ?? [];
+
+  const slides: Slide[] = stories.flatMap((story) => {
+    const cover = story.photos?.find((p) => p.asset);
+    if (!cover) return [];
+    return [{
+      key: story._key,
+      src: urlFor(cover).width(2400).auto("format").url(),
+      alt: cover.alt ?? "",
+      position: `${(cover.hotspot?.x ?? 0.5) * 100}% ${(cover.hotspot?.y ?? 0.5) * 100}%`,
+      title: story.title ?? "",
+      place: [story.location, story.year, story.publication].filter(Boolean).join(" · "),
+      summary: story.summary,
+      // your Sanity link first, otherwise the story page on this site
+      href: story.link || (story.slug ? `/stories/${story.slug.current}` : "/"),
+    }];
+  });
 
   return (
-    <main className={`${urbanist.className} min-h-screen bg-black px-6 py-16 text-white md:py-28`}>
-      <div className="mx-auto max-w-[91rem] space-y-24">
-        {!data?.stories?.length && <p>No stories yet. Add one in /studio and publish.</p>}
+    <main className="min-h-screen bg-black px-6 py-12 text-white md:px-[6vw]">
+      <StoryHero slides={slides.slice(0, 5)} />
 
-        {data?.stories?.map((story) => (
-          <section key={story._key}>
-            <h2 className="mb-10 text-2xl md:mb-14 md:text-3xl">
-              {[story.publication, story.title].filter(Boolean).join(" / ")}
-            </h2>
+      {home?.intro && (
+        <p className="mx-auto my-20 max-w-3xl text-center font-serif text-2xl md:text-4xl">
+          {home.intro}
+        </p>
+      )}
 
-            <div className="grid gap-6 md:grid-cols-3 md:gap-12 xl:gap-20">
-              {story.photos?.filter((p) => p.asset).map((photo) => (
-                <Dialog key={photo._key}>
-                  <DialogTrigger className="cursor-zoom-in focus-visible:outline-2 focus-visible:outline-white">
-                    <AspectRatio ratio={3 / 2}>
-                      <Image
-                        src={urlFor(photo).width(900).height(600).auto("format").url()}
-                        alt={photo.alt ?? ""}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 33vw"
-                        className="object-cover"
-                      />
-                    </AspectRatio>
-                  </DialogTrigger>
-                  <DialogContent aria-describedby={undefined} className="max-w-[95vw] border-none bg-black p-2 text-white sm:max-w-5xl">
-                    <DialogTitle className="sr-only">{photo.alt || story.title}</DialogTitle>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={urlFor(photo).width(2000).auto("format").url()}
-                      alt={photo.alt ?? ""}
-                      className="mx-auto max-h-[85vh] w-auto"
-                    />
-                  </DialogContent>
-                </Dialog>
-              ))}
+      <section className="grid gap-10 md:grid-cols-3">
+        {slides.map((s) => (
+          <Link
+            key={s.key}
+            href={s.href}
+            target={s.href.startsWith("http") ? "_blank" : undefined}
+            rel={s.href.startsWith("http") ? "noreferrer" : undefined}
+            className="group"
+          >
+            <div className="relative aspect-3/2">
+              <Image src={s.src} alt={s.alt} fill sizes="(max-width: 768px) 100vw, 33vw"
+                style={{ objectPosition: s.position }} className="object-cover" />
             </div>
-          </section>
+            <p className="mt-4 text-sm text-neutral-400">{s.place}</p>
+            <h2 className="mt-1 font-serif text-2xl group-hover:underline">{s.title}</h2>
+          </Link>
         ))}
-      </div>
+      </section>
     </main>
   );
 }

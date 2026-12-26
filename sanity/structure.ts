@@ -1,6 +1,6 @@
 import type { StructureResolver } from "sanity/structure";
 
-const singletons = ["homePage", "aboutPage"];
+const singletons = ["homePage", "aboutPage", "workPage"];
 
 export const structure: StructureResolver = (S) =>
   S.list()
@@ -14,7 +14,11 @@ export const structure: StructureResolver = (S) =>
         .id("aboutPage")
         .title("About page")
         .child(S.document().schemaType("aboutPage").documentId("aboutPage")),
-      // Exhibitions, blog posts and any other types appear automatically
+      S.listItem()
+        .id("workPage")
+        .title("Work page")
+        .child(S.document().schemaType("workPage").documentId("workPage")),
+      // Exhibitions, blog posts, work photos and other types appear automatically
       ...S.documentTypeListItems().filter(
         (item) => !singletons.includes(item.getId()!)
       ),

@@ -3,6 +3,8 @@ import { homePage } from "./homePage";
 import { aboutPage } from "./aboutPage";
 import { exhibition } from "./exhibition";
 import { blogPost } from "./blogPost";
+import { workPage, workPhoto } from "./work";
+
 
 export const schema: { types: SchemaTypeDefinition[] } = {
   types: [
@@ -11,5 +13,7 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     aboutPage,
     exhibition,
     blogPost,
+    workPage,
+    workPhoto,
   ],
 };

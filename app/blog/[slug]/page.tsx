@@ -23,7 +23,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   if (!post) notFound();
 
   return (
-    <main className="min-h-screen bg-bl px-6 py-16 text-neutral-950">
+    <main className="min-h-screen bg-black px-6 py-16 text-white">
       <article className="mx-auto max-w-3xl">
         <Link href="/blog" className="underline">← Back to blog</Link>
         <h1 className="mt-8 text-4xl md:text-5xl">{post.title}</h1>

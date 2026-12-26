@@ -17,6 +17,12 @@ export const homePage = defineType({
             defineField({ name: "publication", type: "string" }),
             defineField({ name: "title", type: "string" }),
             defineField({
+              name: "link",
+              title: "Story link",
+              type: "url",
+              description: "Optional. Paste the full address, starting with https://",
+            }),
+            defineField({
               name: "photos",
               type: "array",
               options: { layout: "grid" },
