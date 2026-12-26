@@ -49,19 +49,19 @@ export default function Footer() {
             <p className="mb-4 text-sm text-neutral-500">Connect</p>
             <ul className="space-y-3">
               <li>
-                <a href={`mailto:${email}`} className={linkStyle}>
+                <Link href={`mailto:${email}`} className={linkStyle}>
                   Email
-                </a>
+                </Link>
               </li>
               <li>
-                <a
+                <Link
                   href={instagram}
                   target="_blank"
                   rel="noreferrer"
                   className={linkStyle}
                 >
                   Instagram
-                </a>
+                </Link>
               </li>
             </ul>
           </div>

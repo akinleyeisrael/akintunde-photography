@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Poppins } from "next/font/google";
-import { FaInstagram, FaYoutube } from "react-icons/fa6";
+import { FaFacebook, FaFacebookF, FaFacebookMessenger, FaInstagram, FaYoutube } from "react-icons/fa6";
 import { HiOutlineMail } from "react-icons/hi";
 import { House, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -20,14 +20,26 @@ const links = [
 
 const socials = [
   { href: "mailto:akintudeee52@gmail.com", name: "Email", Icon: HiOutlineMail },
-  { href: "https://www.instagram.com/dr.a.k.i.n.t.u.n.d.e/?hl=en", name: "Instagram", Icon: FaInstagram },
+  {
+    href: "https://www.instagram.com/dr.a.k.i.n.t.u.n.d.e/?hl=en",
+    name: "Instagram",
+    Icon: FaInstagram,
+  },
   { href: "https://www.youtube.com", name: "YouTube", Icon: FaYoutube },
+  { href: "https://www.facebook.com", name: "Facebook", Icon: FaFacebookF },
 ];
 
 export default function NavBar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [lastPath, setLastPath] = useState(pathname);
+
+  // close the mobile menu when the page changes
+  if (pathname !== lastPath) {
+    setLastPath(pathname);
+    setOpen(false);
+  }
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -36,16 +48,19 @@ export default function NavBar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // close the mobile menu when the page changes
-  useEffect(() => setOpen(false), [pathname]);
-
+  // hide on single blog posts, but keep it on /blog
   if (pathname.startsWith("/blog/")) return null;
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   const home = (
-    <Link href="/" aria-label="Home" onClick={() => setOpen(false)} className="hover:opacity-70">
+    <Link
+      href="/"
+      aria-label="Home"
+      onClick={() => setOpen(false)}
+      className="hover:opacity-70"
+    >
       <House className="size-5" />
     </Link>
   );
@@ -69,7 +84,7 @@ export default function NavBar() {
         poppins.className,
         "sticky top-0 z-50 w-full border-b text-white transition-colors duration-300",
         scrolled || open
-          ? "border-white/10 bg-black/80 backdrop-blur-lg"
+          ? "border-white/10 bg-white/10 shadow-lg backdrop-blur-lg backdrop-saturate-150"
           : "border-transparent bg-black"
       )}
     >
@@ -117,7 +132,10 @@ export default function NavBar() {
                 href={href}
                 onClick={() => setOpen(false)}
                 aria-current={isActive(href) ? "page" : undefined}
-                className={cn("py-3 text-lg", isActive(href) && "underline underline-offset-8")}
+                className={cn(
+                  "py-3 text-lg",
+                  isActive(href) && "underline underline-offset-8"
+                )}
               >
                 {label}
               </Link>
