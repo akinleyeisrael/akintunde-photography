@@ -5,6 +5,7 @@ import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import ScrollReveal from "@/components/ScrollReveal";
 import { cn } from "@/lib/utils";
+import ProtectImages from "@/components/ProtectImages";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -25,6 +26,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={cn(fraunces.variable, inter.variable)}>
       <body className="flex min-h-screen flex-col bg-black font-sans text-white antialiased">
         <NavBar />
+        <ProtectImages />
         <div className="flex-1">{children}</div>
         <ScrollReveal />
         <Footer />

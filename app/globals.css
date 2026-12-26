@@ -127,3 +127,9 @@
     @apply font-sans;
     }
 }
+
+img, picture, svg, canvas, video {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
