@@ -21,14 +21,22 @@ const urbanist = Urbanist({ subsets: ["latin"], weight: "400" });
 const links = [
   { href: "/", label: "⌂", name: "Home" },
   { href: "/work", label: "Work", name: "Work" },
-  { href: "/about", label: "About / Contact / Awards", name: "About, contact and awards" },
+  {
+    href: "/about",
+    label: "About • Contact • Awards",
+    name: "About, contact and awards",
+  },
   { href: "/exhibition", label: "Exhibition", name: "Exhibition" },
   { href: "/blog", label: "blog", name: "blog" },
 ];
 
 const socials = [
   { href: "mailto:akintudeee52@gmail.com", name: "Email", Icon: HiOutlineMail },
-  { href: "https://www.instagram.com/dr.a.k.i.n.t.u.n.d.e/?hl=en", name: "Instagram", Icon: FaInstagram },
+  {
+    href: "https://www.instagram.com/dr.a.k.i.n.t.u.n.d.e/?hl=en",
+    name: "Instagram",
+    Icon: FaInstagram,
+  },
   { href: "https://www.youtube.com", name: "YouTube", Icon: FaYoutube },
 ];
 
@@ -71,12 +79,17 @@ export default function NavBar() {
       className={cn(
         "sticky top-0 z-50 flex w-full flex-wrap items-center justify-between px-6 text-white transition-all duration-300 md:grid md:grid-cols-[1fr_auto_1fr] md:px-[4vw]",
         scrolled
-          ? "bg-white/10 py-4 shadow-lg backdrop-blur-lg backdrop-saturate-150 md:h-25"
-          : "bg-black py-5 md:h-45.5 md:pt-13.5 md:pb-25.5"
+          ? "bg-white/10 py-3 shadow-lg backdrop-blur-lg backdrop-saturate-150 md:h-18"
+          : "bg-black py-4 md:h-24"
       )}
     >
       {/* desktop links */}
-      <NavigationMenu className={cn(poppins.className, "hidden flex-none md:flex md:justify-self-start")}>
+      <NavigationMenu
+        className={cn(
+          poppins.className,
+          "hidden flex-none md:flex md:justify-self-start"
+        )}
+      >
         <NavigationMenuList className="gap-7.75">
           {links.map(({ href, label, name }) => (
             <NavigationMenuItem key={href}>
@@ -92,12 +105,18 @@ export default function NavBar() {
         </NavigationMenuList>
       </NavigationMenu>
 
-      <Link href="/" onClick={() => setOpen(false)} className={cn(urbanist.className, "text-[27px] leading-none")}>
+      <Link
+        href="/"
+        onClick={() => setOpen(false)}
+        className={cn(urbanist.className, "text-[27px] leading-none")}
+      >
         AKINTUNDE
       </Link>
 
       {/* desktop icons */}
-      <div className="hidden items-center gap-8.75 md:flex md:justify-self-end">{icons}</div>
+      <div className="hidden items-center gap-8.75 md:flex md:justify-self-end">
+        {icons}
+      </div>
 
       {/* mobile menu button */}
       <button
@@ -113,7 +132,13 @@ export default function NavBar() {
 
       {/* mobile collapsible panel */}
       {open && (
-        <div id="mobile-menu" className={cn(poppins.className, "mt-4 w-full border-t border-white/15 pt-2 md:hidden")}>
+        <div
+          id="mobile-menu"
+          className={cn(
+            poppins.className,
+            "mt-4 w-full border-t border-white/15 pt-2 md:hidden"
+          )}
+        >
           <nav className="flex flex-col">
             {links.map(({ href, label, name }) => (
               <Link
@@ -121,7 +146,10 @@ export default function NavBar() {
                 href={href}
                 onClick={() => setOpen(false)}
                 aria-current={isActive(href) ? "page" : undefined}
-                className={cn("py-3 text-lg", isActive(href) && "underline underline-offset-8")}
+                className={cn(
+                  "py-3 text-lg",
+                  isActive(href) && "underline underline-offset-8"
+                )}
               >
                 {href === "/" ? name : label}
               </Link>

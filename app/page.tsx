@@ -15,33 +15,46 @@ type Story = {
   location?: string;
   year?: number;
   publication?: string;
-  photos?: { asset?: { _ref: string }; alt?: string; hotspot?: { x: number; y: number } }[];
+  photos?: {
+    asset?: { _ref: string };
+    alt?: string;
+    hotspot?: { x: number; y: number };
+  }[];
 };
 
 type Home = { intro?: string; stories?: Story[] } | null;
 
 export default async function HomePage() {
-  const home = await client.fetch<Home>(QUERY, {}, { next: { revalidate: 60 } });
+  const home = await client.fetch<Home>(
+    QUERY,
+    {},
+    { next: { revalidate: 60 } }
+  );
   const stories = home?.stories ?? [];
 
   const slides: Slide[] = stories.flatMap((story) => {
     const cover = story.photos?.find((p) => p.asset);
     if (!cover) return [];
-    return [{
-      key: story._key,
-      src: urlFor(cover).width(2400).auto("format").url(),
-      alt: cover.alt ?? "",
-      position: `${(cover.hotspot?.x ?? 0.5) * 100}% ${(cover.hotspot?.y ?? 0.5) * 100}%`,
-      title: story.title ?? "",
-      place: [story.location, story.year, story.publication].filter(Boolean).join(" · "),
-      summary: story.summary,
-      // your Sanity link first, otherwise the story page on this site
-      href: story.link || (story.slug ? `/stories/${story.slug.current}` : "/"),
-    }];
+    return [
+      {
+        key: story._key,
+        src: urlFor(cover).width(2400).auto("format").url(),
+        alt: cover.alt ?? "",
+        position: `${(cover.hotspot?.x ?? 0.5) * 100}% ${(cover.hotspot?.y ?? 0.5) * 100}%`,
+        title: story.title ?? "",
+        place: [story.location, story.year, story.publication]
+          .filter(Boolean)
+          .join(" · "),
+        summary: story.summary,
+        // your Sanity link first, otherwise the story page on this site
+        href:
+          story.link || (story.slug ? `/stories/${story.slug.current}` : "/"),
+      },
+    ];
   });
 
   return (
-    <main className="min-h-screen bg-black px-6 py-12 text-white md:px-[6vw]">
+    <main className="min-h-screen bg-black px-6 pt-20 pb-12 text-white md:px-[6vw]">
       <StoryHero slides={slides.slice(0, 5)} />
 
       {home?.intro && (
@@ -60,11 +73,19 @@ export default async function HomePage() {
             className="group"
           >
             <div className="relative aspect-3/2">
-              <Image src={s.src} alt={s.alt} fill sizes="(max-width: 768px) 100vw, 33vw"
-                style={{ objectPosition: s.position }} className="object-cover" />
+              <Image
+                src={s.src}
+                alt={s.alt}
+                fill
+                sizes="(max-width: 768px) 100vw, 33vw"
+                style={{ objectPosition: s.position }}
+                className="object-cover"
+              />
             </div>
             <p className="mt-4 text-sm text-neutral-400">{s.place}</p>
-            <h2 className="mt-1 font-serif text-2xl group-hover:underline">{s.title}</h2>
+            <h2 className="mt-1 font-serif text-2xl group-hover:underline">
+              {s.title}
+            </h2>
           </Link>
         ))}
       </section>

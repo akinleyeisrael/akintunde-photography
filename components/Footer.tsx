@@ -24,7 +24,6 @@ export default function Footer() {
   return (
     <footer className="border-t border-neutral-800 bg-black px-6 pt-20 pb-8 text-white md:px-12">
       <div className="mx-auto max-w-7xl">
-
         <div className="grid gap-12 py-14 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr]">
           <div>
             <p className={`${serif} text-3xl`}>Akintunde</p>
@@ -69,10 +68,8 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-col gap-3 border-t border-neutral-800 pt-6 text-sm text-neutral-500 sm:flex-row sm:justify-between">
-          <p>
-            © {new Date().getFullYear()} Akintunde. All photographs reserved.
-          </p>
-          <p>Developed by Akinola Akinleye</p>
+          <p>© {new Date().getFullYear()} All copyrights reserved.</p>
+          <p>Website by Akinola Akinleye</p>
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             className="self-start hover:text-white"
