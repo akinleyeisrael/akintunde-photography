@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Poppins } from "next/font/google";
-import { FaFacebook, FaFacebookF, FaFacebookMessenger, FaInstagram, FaYoutube } from "react-icons/fa6";
+import { FaFacebookF, FaInstagram, FaYoutube } from "react-icons/fa6";
 import { HiOutlineMail } from "react-icons/hi";
 import { House, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
