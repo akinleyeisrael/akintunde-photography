@@ -42,7 +42,10 @@ export default function NavBar() {
   }
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 10);
+    // two thresholds stop the bar flickering as its height changes
+    const onScroll = () =>
+      setScrolled((was) => (was ? window.scrollY > 10 : window.scrollY > 100));
+
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -88,7 +91,12 @@ export default function NavBar() {
           : "border-transparent bg-black"
       )}
     >
-      <div className="flex h-16 items-center justify-between px-6 md:h-20 md:px-[4vw]">
+      <div
+        className={cn(
+          "flex items-center justify-between px-6 transition-all duration-300 md:px-[4vw]",
+          scrolled ? "h-16 md:h-20" : "h-24 md:h-30"
+        )}
+      >
         {/* desktop links */}
         <nav className="hidden items-center gap-8 md:flex">
           {home}
@@ -124,7 +132,10 @@ export default function NavBar() {
       </div>
 
       {open && (
-        <div id="mobile-menu" className="border-t border-white/10 px-6 pb-4 md:hidden">
+        <div
+          id="mobile-menu"
+          className="border-t border-white/10 px-6 pb-4 md:hidden"
+        >
           <nav className="flex flex-col">
             {links.map(({ href, label }) => (
               <Link
