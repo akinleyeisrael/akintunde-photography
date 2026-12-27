@@ -69,7 +69,7 @@ export default function Footer() {
 
         <div className="flex flex-col gap-3 border-t border-neutral-800 pt-6 text-sm text-neutral-500 sm:flex-row sm:justify-between">
           <p>© {new Date().getFullYear()} All copyrights reserved.</p>
-          <p>Website by Akinola Akinleye</p>
+          <p>Website Designed by Akinola Akinleye</p>
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             className="self-start hover:text-white"

@@ -6,6 +6,13 @@ import StoryHero, { type Slide } from "./StoryHero";
 
 const QUERY = defineQuery(`*[_id == "homePage"][0]{ intro, stories }`);
 
+type Photo = {
+  _key: string;
+  asset?: { _ref: string };
+  alt?: string;
+  hotspot?: { x: number; y: number };
+};
+
 type Story = {
   _key: string;
   title?: string;
@@ -15,47 +22,43 @@ type Story = {
   location?: string;
   year?: number;
   publication?: string;
-  photos?: {
-    asset?: { _ref: string };
-    alt?: string;
-    hotspot?: { x: number; y: number };
-  }[];
+  photos?: Photo[];
 };
 
 type Home = { intro?: string; stories?: Story[] } | null;
 
+function toSlide(story: Story, photo: Photo): Slide {
+  return {
+    key: `${story._key}-${photo._key}`,
+    src: urlFor(photo).width(2400).auto("format").url(),
+    alt: photo.alt ?? "",
+    position: `${(photo.hotspot?.x ?? 0.5) * 100}% ${(photo.hotspot?.y ?? 0.5) * 100}%`,
+    title: story.title ?? "",
+    place: [story.location, story.year, story.publication].filter(Boolean).join(" · "),
+    summary: story.summary,
+    // your Sanity link first, otherwise the story page on this site
+    href: story.link || (story.slug ? `/stories/${story.slug.current}` : "/"),
+  };
+}
+
 export default async function HomePage() {
-  const home = await client.fetch<Home>(
-    QUERY,
-    {},
-    { next: { revalidate: 60 } }
-  );
+  const home = await client.fetch<Home>(QUERY, {}, { next: { revalidate: 60 } });
   const stories = home?.stories ?? [];
 
-  const slides: Slide[] = stories.flatMap((story) => {
+  // every photo for the slider
+  const allSlides = stories.flatMap((story) =>
+    (story.photos ?? []).filter((p) => p.asset).map((photo) => toSlide(story, photo))
+  );
+
+  // only the first photo of each story for the cards
+  const covers = stories.flatMap((story) => {
     const cover = story.photos?.find((p) => p.asset);
-    if (!cover) return [];
-    return [
-      {
-        key: story._key,
-        src: urlFor(cover).width(2400).auto("format").url(),
-        alt: cover.alt ?? "",
-        position: `${(cover.hotspot?.x ?? 0.5) * 100}% ${(cover.hotspot?.y ?? 0.5) * 100}%`,
-        title: story.title ?? "",
-        place: [story.location, story.year, story.publication]
-          .filter(Boolean)
-          .join(" · "),
-        summary: story.summary,
-        // your Sanity link first, otherwise the story page on this site
-        href:
-          story.link || (story.slug ? `/stories/${story.slug.current}` : "/"),
-      },
-    ];
+    return cover ? [toSlide(story, cover)] : [];
   });
 
   return (
-    <main className="min-h-screen bg-black px-6 pt-20 pb-12 text-white md:px-[6vw]">
-      <StoryHero slides={slides.slice(0, 5)} />
+    <main className="min-h-screen bg-black px-6 py-12 text-white md:px-[6vw]">
+      <StoryHero slides={allSlides} />
 
       {home?.intro && (
         <p className="mx-auto my-20 max-w-3xl text-center font-serif text-2xl md:text-4xl">
@@ -64,7 +67,7 @@ export default async function HomePage() {
       )}
 
       <section className="grid gap-10 md:grid-cols-3">
-        {slides.map((s) => (
+        {covers.map((s) => (
           <Link
             key={s.key}
             href={s.href}
@@ -83,9 +86,7 @@ export default async function HomePage() {
               />
             </div>
             <p className="mt-4 text-sm text-neutral-400">{s.place}</p>
-            <h2 className="mt-1 font-serif text-2xl group-hover:underline">
-              {s.title}
-            </h2>
+            <h2 className="mt-1 font-serif text-2xl group-hover:underline">{s.title}</h2>
           </Link>
         ))}
       </section>

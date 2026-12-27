@@ -46,26 +46,35 @@ export default function StoryHero({ slides }: { slides: Slide[] }) {
   if (!slides.length) return null;
   const current = active % slides.length;
   const slide = slides[current];
+  const external = slide.href.startsWith("http");
+
+  const go = (step: number) => setActive((current + step + slides.length) % slides.length);
 
   return (
     <section
       aria-label="Featured stories"
       className="relative -mx-6 -mt-12 h-[88svh] min-h-136 overflow-hidden md:mx-[-6vw]"
     >
-      {slides.map((s, i) => (
-        <Image
-          key={s.key}
-          src={s.src}
-          alt={i === current ? s.alt : ""}
-          fill
-          priority={i === 0}
-          sizes="100vw"
-          style={{ objectPosition: s.position }}
-          className={`object-cover transition-opacity duration-1000 ${
-            i === current ? "opacity-100" : "opacity-0"
-          }`}
-        />
-      ))}
+      {slides.map((s, i) => {
+        // only load the current photo and the ones on either side
+        const distance = Math.abs(i - current);
+        if (Math.min(distance, slides.length - distance) > 1) return null;
+
+        return (
+          <Image
+            key={s.key}
+            src={s.src}
+            alt={i === current ? s.alt : ""}
+            fill
+            priority={i === 0}
+            sizes="100vw"
+            style={{ objectPosition: s.position }}
+            className={`object-cover transition-opacity duration-1000 ${
+              i === current ? "opacity-100" : "opacity-0"
+            }`}
+          />
+        );
+      })}
       <div className="absolute inset-0 bg-linear-to-t from-black via-black/30 to-transparent" />
 
       <div className="absolute inset-x-0 bottom-0 px-6 pb-8 md:px-[6vw]">
@@ -78,26 +87,26 @@ export default function StoryHero({ slides }: { slides: Slide[] }) {
         )}
         <Link
           href={slide.href}
+          target={external ? "_blank" : undefined}
+          rel={external ? "noreferrer" : undefined}
           className="mt-6 inline-block border border-white px-6 py-3 hover:bg-white hover:text-black"
         >
           See the story →
         </Link>
 
-        <div className="mt-8 flex items-center gap-3">
-          {slides.map((s, i) => (
-            <button
-              key={s.key}
-              onClick={() => setActive(i)}
-              aria-label={`Show ${s.title}`}
-              aria-current={i === current}
-              className="flex-1 py-3"
-            >
-              <span className={`block h-0.5 ${i === current ? "bg-white" : "bg-white/30"}`} />
-            </button>
-          ))}
-          <button onClick={() => setPaused(!paused)} className="w-14 text-sm">
-            {paused ? "Play" : "Pause"}
+        <div className="mt-8 flex items-center justify-end gap-6 text-sm">
+          {/* <button onClick={() => go(-1)} aria-label="Previous photo" className="p-2 text-2xl">
+            ←
           </button>
+          <span>
+            {current + 1} / {slides.length}
+          </span>
+          <button onClick={() => go(1)} aria-label="Next photo" className="p-2 text-2xl">
+            →
+          </button>
+          <button onClick={() => setPaused(!paused)} className="w-14">
+            {paused ? "Play" : "Pause"}
+          </button> */}
         </div>
       </div>
     </section>
