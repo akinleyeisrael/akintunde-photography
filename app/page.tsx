@@ -66,7 +66,7 @@ export default async function HomePage() {
         </p>
       )}
 
-      <section className="grid gap-10 md:grid-cols-3">
+      <section className="grid gap-10 md:grid-cols-3 pt-20">
         {covers.map((s) => (
           <Link
             key={s.key}
